@@ -1,0 +1,72 @@
+---
+import Button from '@components/ui/Button.astro';
+
+const steps = [
+  {
+    number: '1',
+    title: 'Clone & Install',
+    description: 'Get started in seconds with npm install',
+  },
+  {
+    number: '2',
+    title: 'Customize Content',
+    description: 'Edit content collections for type-safe data',
+  },
+  {
+    number: '3',
+    title: 'Deploy to Cloudflare',
+    description: 'One command deployment with unlimited bandwidth',
+  },
+];
+---
+
+<section class="py-20 md:py-32 bg-gradient-to-br from-primary/5 via-secondary/30 to-primary/5">
+  <div class="container mx-auto px-4">
+    <div class="max-w-4xl mx-auto">
+      <!-- Section Header -->
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-5xl font-bold mb-4">
+          Get Started in Minutes
+        </h2>
+        <p class="text-xl text-muted-foreground">
+          Three simple steps to launch your landing page
+        </p>
+      </div>
+
+      <!-- Steps -->
+      <div class="space-y-8 mb-12">
+        {steps.map((step, index) => (
+          <div class="flex gap-6 items-start">
+            <div class="flex-shrink-0 w-12 h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-xl font-bold">
+              {step.number}
+            </div>
+            <div class="flex-1">
+              <h3 class="text-2xl font-bold mb-2">{step.title}</h3>
+              <p class="text-muted-foreground">{step.description}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Code Example -->
+      <div class="bg-card rounded-lg p-6 border mb-8">
+        <pre class="text-sm overflow-x-auto"><code class="text-muted-foreground"># Quick start commands
+git clone [your-repo-url]
+cd astro-boilerplate
+npm install
+npm run dev
+
+# Deploy to Cloudflare Pages
+npm run build
+npm run deploy</code></pre>
+      </div>
+
+      <!-- CTA -->
+      <div class="text-center">
+        <Button size="lg" variant="default">
+          Get Started Now
+        </Button>
+      </div>
+    </div>
+  </div>
+</section>

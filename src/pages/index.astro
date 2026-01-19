@@ -1,0 +1,21 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Hero from '@components/sections/Hero';
+import Features from '@components/sections/Features.astro';
+import GetStarted from '@components/sections/GetStarted.astro';
+import Footer from '@components/sections/Footer.astro';
+---
+
+<BaseLayout>
+  <!-- Hero - React Island with client:load for immediate interactivity -->
+  <Hero client:load />
+  
+  <!-- Features - Static Astro component (zero JS) -->
+  <Features />
+  
+  <!-- Get Started - Static Astro component (zero JS) -->
+  <GetStarted />
+  
+  <!-- Footer - Static Astro component (zero JS) -->
+  <Footer />
+</BaseLayout>

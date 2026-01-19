@@ -1,0 +1,11 @@
+# Cloudflare Pages Configuration
+name = "astro-landing-boilerplate"
+compatibility_date = "2024-01-01"
+pages_build_output_dir = "dist"
+
+# Note: For static sites, the Cloudflare adapter is NOT needed
+# Cloudflare Pages automatically handles:
+# - Global CDN distribution
+# - Automatic HTTPS
+# - Unlimited bandwidth (free tier)
+# - 500 builds per month (free tier)

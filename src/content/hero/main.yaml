@@ -1,0 +1,9 @@
+badge: "🚀 Ship Fast, Look Great"
+heading: "Build Landing Pages That Convert"
+subheading: "Production-ready Astro boilerplate with React islands, Framer Motion, and premium UX. Optimized for Cloudflare Pages."
+ctaPrimary:
+  text: "Get Started"
+  href: "#features"
+ctaSecondary:
+  text: "View Examples"
+  href: "#examples"
