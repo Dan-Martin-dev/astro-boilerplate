@@ -1,21 +1,36 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
-import Hero from '@components/sections/Hero';
+import HeroStatic from '@components/sections/HeroStatic.astro';
 import Features from '@components/sections/Features.astro';
-import GetStarted from '@components/sections/GetStarted.astro';
+import Testimonials from '@components/sections/Testimonials.astro';
+import Pricing from '@components/sections/Pricing.astro';
+import FAQ from '@components/sections/FAQ.astro';
+import CTA from '@components/sections/CTA.astro';
 import Footer from '@components/sections/Footer.astro';
+
+// Import site config for SEO
+import { siteConfig } from '@config/site';
 ---
 
-<BaseLayout>
-  <!-- Hero - React Island with client:load for immediate interactivity -->
-  <Hero client:load />
+<BaseLayout title={siteConfig.seo.title} description={siteConfig.seo.description}>
+  <!-- Hero Section -->
+  <HeroStatic />
   
-  <!-- Features - Static Astro component (zero JS) -->
+  <!-- Features Section -->
   <Features />
   
-  <!-- Get Started - Static Astro component (zero JS) -->
-  <GetStarted />
+  <!-- Testimonials Section -->
+  <Testimonials />
   
-  <!-- Footer - Static Astro component (zero JS) -->
+  <!-- Pricing Section -->
+  <Pricing />
+  
+  <!-- FAQ Section -->
+  <FAQ />
+  
+  <!-- Final CTA Section -->
+  <CTA />
+  
+  <!-- Footer -->
   <Footer />
 </BaseLayout>

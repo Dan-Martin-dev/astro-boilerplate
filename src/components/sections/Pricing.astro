@@ -1,0 +1,91 @@
+---
+import Card from '@components/ui/Card.astro';
+import CardHeader from '@components/ui/CardHeader.astro';
+import CardTitle from '@components/ui/CardTitle.astro';
+import CardDescription from '@components/ui/CardDescription.astro';
+import CardContent from '@components/ui/CardContent.astro';
+import Button from '@components/ui/Button.astro';
+import Badge from '@components/ui/Badge.astro';
+import { getEntry } from 'astro:content';
+
+// Get pricing content from content collection
+const pricingData = await getEntry('pricing', 'main');
+const { title, description, plans } = pricingData.data;
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<section 
+  id="pricing" 
+  class:list={["py-20 md:py-32 bg-secondary/50", className]}
+>
+  <div class="container mx-auto px-4">
+    <!-- Section Header -->
+    <div class="text-center mb-16">
+      <h2 class="text-3xl md:text-5xl font-bold mb-4">
+        {title}
+      </h2>
+      <p class="text-xl text-muted-foreground max-w-2xl mx-auto">
+        {description}
+      </p>
+    </div>
+
+    <!-- Pricing Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+      {plans.map((plan) => (
+        <Card 
+          class:list={[
+            "relative hover:shadow-xl transition-all hover:-translate-y-1",
+            plan.featured && "border-primary shadow-lg scale-105 md:scale-110"
+          ]}
+        >
+          {plan.featured && (
+            <div class="absolute -top-3 left-1/2 -translate-x-1/2">
+              <Badge variant="default">Most Popular</Badge>
+            </div>
+          )}
+          
+          <CardHeader class="text-center">
+            <CardTitle class="text-2xl">{plan.name}</CardTitle>
+            <CardDescription>{plan.description}</CardDescription>
+          </CardHeader>
+          
+          <CardContent class="text-center">
+            <!-- Price -->
+            <div class="mb-6">
+              <span class="text-5xl font-bold">{plan.price}</span>
+              {plan.period && (
+                <span class="text-muted-foreground">/{plan.period}</span>
+              )}
+            </div>
+            
+            <!-- Features -->
+            <ul class="space-y-3 mb-8 text-left">
+              {plan.features.map((feature) => (
+                <li class="flex items-center gap-2">
+                  <svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span class="text-sm">{feature}</span>
+                </li>
+              ))}
+            </ul>
+            
+            <!-- CTA -->
+            <Button 
+              href={plan.ctaHref} 
+              variant={plan.featured ? 'default' : 'outline'}
+              class="w-full"
+            >
+              {plan.ctaText}
+            </Button>
+          </CardContent>
+        </Card>
+      ))}
+    </div>
+  </div>
+</section>

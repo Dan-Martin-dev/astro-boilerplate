@@ -1,103 +1,184 @@
-# 🚀 Astro Landing Boilerplate
+# 🚀 Landing Page Boilerplate
 
-A production-ready Astro boilerplate optimized for **Cloudflare Pages** with React islands, Framer Motion, and premium UX. Built for developers who value flow state and shipping fast.
+A **production-ready Astro boilerplate** optimized for solo developers running a landing page business. Clone once, customize for each client, deploy in minutes.
 
-## ✨ Features
+## ⚡ Why This Stack?
 
-- ⚡ **Lightning Fast** - Built on Astro with zero JS by default
-- 🎨 **Beautiful UI** - Shadcn-style components with Tailwind CSS
-- 🚀 **Cloudflare Optimized** - Pre-configured for Cloudflare Pages free tier
-- ✨ **Smooth Animations** - Framer Motion + Lenis for premium feel
-- 📝 **Content Collections** - Type-safe content with Zod schemas
-- 🛠️ **Developer Experience** - TypeScript, path aliases, atomic components
+| Problem | Solution |
+|---------|----------|
+| Clients want fast sites | Astro = zero JS by default |
+| You need quick turnaround | Content collections = edit YAML, not code |
+| Free hosting matters | Cloudflare Pages = unlimited bandwidth |
+| Premium feel required | Lenis scroll + subtle animations |
 
-## 🛠️ Tech Stack
+## 🎯 Perfect For
 
-| Category | Tool |
-|----------|------|
-| Framework | Astro 4.x |
-| Styling | Tailwind CSS |
-| UI Logic | React (Islands) |
-| Animations | Framer Motion |
-| Smooth Scroll | Lenis |
-| Content | Content Collections + Zod |
-| Hosting | Cloudflare Pages |
-| Fonts | @fontsource (self-hosted) |
+- **Freelancers** building landing pages for clients
+- **Agencies** needing a consistent starting point  
+- **Solo devs** who want to ship fast without sacrificing quality
 
-## 📂 Project Structure
-
-```
-/
-├── src/
-│   ├── assets/          # Static assets
-│   ├── components/
-│   │   ├── ui/          # Atomic UI components (Button, Card, Badge)
-│   │   └── sections/    # Page sections (Hero, Features, Footer)
-│   ├── content/         # Type-safe content (YAML/Markdown)
-│   │   ├── config.ts    # Zod schemas
-│   │   ├── hero/
-│   │   ├── features/
-│   │   └── testimonials/
-│   ├── layouts/         # Base layout with Lenis + ViewTransitions
-│   ├── lib/             # Utilities (cn, animations)
-│   ├── pages/           # Routes (index.astro)
-│   └── styles/          # Global CSS
-├── public/              # Static files
-└── package.json
-```
-
-## 🚀 Quick Start
+## 🏃 Quick Start
 
 ```bash
-# Install dependencies
+# Clone for a new client
+./new-client.sh acme-corp
+
+# Or manual setup
 npm install
-
-# Start dev server
 npm run dev
-
-# Build for production
-npm run build
-
-# Preview production build
-npm run preview
-
-# Deploy to Cloudflare Pages
-npm run deploy
 ```
 
-## 🎯 Usage
+## 📁 Project Structure
 
-### Editing Content
+```
+src/
+├── config/
+│   └── site.ts          # 👈 EDIT THIS FIRST (branding, contact, SEO)
+├── content/             # 👈 ALL CONTENT LIVES HERE (no code changes!)
+│   ├── hero/main.yaml
+│   ├── features/main.yaml
+│   ├── pricing/main.yaml
+│   ├── testimonials/    # One file per testimonial
+│   ├── faq/main.yaml
+│   └── cta/main.yaml
+├── components/
+│   ├── sections/        # Full page sections
+│   └── ui/              # Reusable UI components
+├── layouts/
+│   └── BaseLayout.astro # SEO, analytics, global styles
+└── pages/
+    └── index.astro      # Main landing page
+```
 
-All content is managed through Content Collections in `src/content/`:
+## 🔧 Per-Client Workflow
 
+### 1. Create New Project
+```bash
+./new-client.sh client-name
+cd ../client-name-landing
+```
+
+### 2. Configure Branding (5 min)
+Edit `src/config/site.ts`:
+```typescript
+export const siteConfig = {
+  name: "Client Brand",
+  email: "hello@client.com",
+  seo: {
+    title: "Client - Professional Services",
+    description: "...",
+  },
+  // ... social links, analytics, etc.
+};
+```
+
+### 3. Update Content (10-15 min)
+Edit YAML files in `src/content/`:
+
+**Hero** (`hero/main.yaml`):
 ```yaml
-# src/content/hero/main.yaml
-badge: "🚀 Ship Fast"
-heading: "Your Custom Heading"
-subheading: "Your custom subheading"
+badge: "🚀 Now Available"
+heading: "Transform Your Business"
+subheading: "Professional services that deliver results"
 ```
 
-TypeScript will validate your content and provide autocomplete!
+**Features** (`features/main.yaml`):
+```yaml
+features:
+  - icon: "⚡"
+    title: "Fast Delivery"
+    description: "Get results in days, not weeks"
+```
 
-### Creating Components
+**Pricing** (`pricing/main.yaml`):
+```yaml
+plans:
+  - name: "Starter"
+    price: "$99"
+    features: ["Feature 1", "Feature 2"]
+```
 
-Use the atomic component structure:
+### 4. Add Assets
+```bash
+public/
+├── logo.svg
+├── favicon.svg
+├── og-image.png   # 1200x630 for social sharing
+└── images/        # Client photos, etc.
+```
 
-```astro
----
-// src/components/ui/YourComponent.astro
-import { cn } from '@lib/utils';
+### 5. Deploy
+```bash
+npm run build
+npm run deploy   # Cloudflare Pages
+```
 
-interface Props {
-  variant?: 'default' | 'custom';
-  class?: string;
+## 🎨 Included Sections
+
+| Section | File | Notes |
+|---------|------|-------|
+| Hero | `HeroStatic.astro` | Animated badge, heading, CTAs |
+| Features | `Features.astro` | Icon grid, 6 features |
+| Testimonials | `Testimonials.astro` | Star ratings, avatars |
+| Pricing | `Pricing.astro` | 3-tier pricing table |
+| FAQ | `FAQ.astro` | Accordion style |
+| CTA | `CTA.astro` | Final call-to-action |
+| Footer | `Footer.astro` | Links, legal, social |
+
+## 🛠️ Customization Tips
+
+### Adding a New Section
+1. Create component in `src/components/sections/`
+2. Add content schema in `src/content/config.ts`
+3. Create YAML file in `src/content/your-section/`
+4. Import in `src/pages/index.astro`
+
+### Changing Colors
+Edit CSS variables in `src/styles/globals.css`:
+```css
+:root {
+  --primary: 222.2 47.4% 11.2%;
+  --secondary: 210 40% 96.1%;
+  /* ... */
 }
+```
 
-const { variant = 'default', class: className } = Astro.props;
+### Adding Analytics
+In `src/config/site.ts`:
+```typescript
+analytics: {
+  googleAnalytics: "G-XXXXXXXXXX",
+  plausible: "yourdomain.com",
+}
+```
+
+## 📦 Commands
+
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start dev server (localhost:4321) |
+| `npm run build` | Build for production |
+| `npm run preview` | Preview production build |
+| `npm run deploy` | Deploy to Cloudflare Pages |
+
+## 🚀 Tech Stack
+
+- **Astro 4** - Static site generator
+- **Tailwind CSS** - Utility-first styling
+- **Lenis** - Smooth scrolling
+- **Content Collections** - Type-safe YAML content
+- **Cloudflare Pages** - Free hosting with global CDN
+
+## 💡 Pro Tips
+
+1. **Keep Hero.tsx for complex animations** - The React version exists if clients need fancy Framer Motion effects
+2. **Use testimonials wisely** - 3 testimonials is usually perfect
+3. **Pricing psychology** - Always highlight the middle tier as "featured"
+4. **Mobile first** - Test on mobile before showing clients
+
 ---
 
-<div class={cn('base-styles', variants[variant], className)}>
+Built for shipping fast. 🚀
   <slot />
 </div>
 ```

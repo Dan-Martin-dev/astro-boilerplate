@@ -1,0 +1,48 @@
+---
+import Button from '@components/ui/Button.astro';
+import { getEntry } from 'astro:content';
+
+// Get CTA content from content collection
+const ctaData = await getEntry('cta', 'main');
+const { heading, subheading, primaryButton, secondaryButton } = ctaData.data;
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<section 
+  id="cta" 
+  class:list={[
+    "py-20 md:py-32 bg-gradient-to-br from-primary/10 via-background to-primary/5",
+    className
+  ]}
+>
+  <div class="container mx-auto px-4">
+    <div class="max-w-3xl mx-auto text-center">
+      <!-- Heading -->
+      <h2 class="text-3xl md:text-5xl font-bold mb-6">
+        {heading}
+      </h2>
+      
+      <!-- Subheading -->
+      <p class="text-xl text-muted-foreground mb-8">
+        {subheading}
+      </p>
+      
+      <!-- Buttons -->
+      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+        <Button href={primaryButton.href} size="lg">
+          {primaryButton.text}
+        </Button>
+        {secondaryButton && (
+          <Button href={secondaryButton.href} variant="outline" size="lg">
+            {secondaryButton.text}
+          </Button>
+        )}
+      </div>
+    </div>
+  </div>
+</section>

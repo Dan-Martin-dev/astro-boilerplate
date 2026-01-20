@@ -1,38 +1,39 @@
-# 📦 Astro Landing Boilerplate - Project Overview
+# 📦 Landing Page Boilerplate - Project Overview
 
-## ✨ What You Got
+## 🎯 Purpose
 
-A production-ready Astro landing page boilerplate optimized for **Cloudflare Pages free tier**, following best practices from the STACK_GUIDE.md.
+A **production-ready Astro boilerplate** optimized for **solo developers** running a landing page business. Designed for:
 
-## 🎯 Key Features Implemented
+- Fast client turnaround (customize in < 1 hour)
+- Content-first workflow (edit YAML, not code)
+- Free hosting (Cloudflare Pages)
+- Premium feel (smooth animations, professional design)
 
-### ✅ Performance & Architecture
-- **Zero-JS by default** - Astro's Islands architecture
-- **React islands** - Interactive components only where needed
-- **Lenis smooth scrolling** - Premium feel with momentum scrolling
-- **ViewTransitions** - Smooth page navigation
-- **Noise overlay** - Subtle texture for visual polish
+## ✨ Key Features
 
-### ✅ Developer Experience
-- **TypeScript** - Full type safety
-- **Path aliases** - Clean imports (`@components/*`, `@lib/*`)
-- **Atomic components** - Shadcn-style reusable UI
-- **Content Collections** - Type-safe content with Zod validation
-- **Hot reload** - Instant feedback during development
+### Content-Driven Architecture
+- **All content in YAML files** - No code changes needed for text updates
+- **Type-safe schemas** - Zod validation catches errors early
+- **Centralized branding** - One config file for all client-specific settings
 
-### ✅ Styling
-- **Tailwind CSS** - Utility-first styling
-- **Dark mode ready** - CSS variables for easy theming
-- **Responsive** - Mobile-first design
-- **Custom animations** - Tailwind + Framer Motion presets
+### Complete Landing Page Sections
+| Section | Content File | Purpose |
+|---------|--------------|---------|
+| Hero | `hero/main.yaml` | First impression, main CTA |
+| Features | `features/main.yaml` | 6 feature cards |
+| Testimonials | `testimonials/*.yaml` | Social proof |
+| Pricing | `pricing/main.yaml` | 3-tier pricing table |
+| FAQ | `faq/main.yaml` | Common questions |
+| CTA | `cta/main.yaml` | Final call-to-action |
+| Footer | `config/site.ts` | Links, contact, legal |
 
-### ✅ Cloudflare Optimizations
-- **Static output** - Perfect for Pages free tier
-- **Unlimited bandwidth** - No overage charges
-- **Global CDN** - 300+ edge locations
-- **One-command deploy** - `npm run deploy`
+### Developer Experience
+- **TypeScript** throughout
+- **Path aliases** for clean imports
+- **Hot reload** for instant feedback
+- **`new-client.sh`** script for quick project setup
 
-## 📂 Project Structure
+## 📁 Project Structure
 
 ```
 astro-boilerplate/

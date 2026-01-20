@@ -5,16 +5,24 @@ import '@fontsource/inter/600.css';
 import '@fontsource/inter/700.css';
 import '../styles/globals.css';
 import { ViewTransitions } from 'astro:transitions';
+import { siteConfig } from '@config/site';
 
 interface Props {
   title?: string;
   description?: string;
+  ogImage?: string;
 }
 
 const {
-  title = 'Astro Landing Boilerplate - Ship Fast, Look Great',
-  description = 'A production-ready Astro boilerplate optimized for Cloudflare Pages with React islands, Framer Motion, and premium UX.',
+  title = siteConfig.seo.title,
+  description = siteConfig.seo.description,
+  ogImage = siteConfig.seo.ogImage,
 } = Astro.props;
+
+// Handle canonical URL - fallback for dev mode when Astro.site is undefined
+const canonicalURL = Astro.site 
+  ? new URL(Astro.url.pathname, Astro.site) 
+  : Astro.url;
 ---
 
 <!doctype html>
@@ -24,21 +32,36 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href={canonicalURL} />
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     
     <!-- Open Graph -->
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={ogImage} />
     
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    {siteConfig.seo.twitterHandle && (
+      <meta name="twitter:site" content={siteConfig.seo.twitterHandle} />
+    )}
     
     <title>{title}</title>
     
     <!-- View Transitions for smooth page navigation -->
     <ViewTransitions />
+    
+    <!-- Analytics (uncomment and configure in site.ts) -->
+    {siteConfig.analytics.googleAnalytics && (
+      <script async src={`https://www.googletagmanager.com/gtag/js?id=${siteConfig.analytics.googleAnalytics}`}></script>
+    )}
   </head>
   <body>
     <!-- Noise Texture Overlay for premium feel -->
@@ -56,7 +79,7 @@ const {
   import Lenis from 'lenis';
 
   const lenis = new Lenis({
-    duration: 1.2,
+    duration: 1.5,
     easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
     smoothWheel: true,
   });

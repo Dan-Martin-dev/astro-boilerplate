@@ -1,0 +1,46 @@
+title: "Simple, Transparent Pricing"
+description: "Choose the perfect plan for your needs. No hidden fees."
+plans:
+  - name: "Starter"
+    description: "Perfect for small businesses"
+    price: "$49"
+    period: "month"
+    featured: false
+    features:
+      - "1 Landing Page"
+      - "Mobile Responsive"
+      - "Basic Analytics"
+      - "Email Support"
+      - "SSL Certificate"
+    ctaText: "Get Started"
+    ctaHref: "#contact"
+  
+  - name: "Professional"
+    description: "Best for growing businesses"
+    price: "$99"
+    period: "month"
+    featured: true
+    features:
+      - "5 Landing Pages"
+      - "A/B Testing"
+      - "Advanced Analytics"
+      - "Priority Support"
+      - "Custom Domain"
+      - "SEO Optimization"
+    ctaText: "Start Free Trial"
+    ctaHref: "#contact"
+  
+  - name: "Enterprise"
+    description: "For large organizations"
+    price: "$249"
+    period: "month"
+    featured: false
+    features:
+      - "Unlimited Landing Pages"
+      - "Dedicated Account Manager"
+      - "Custom Integrations"
+      - "24/7 Phone Support"
+      - "White Label Option"
+      - "SLA Guarantee"
+    ctaText: "Contact Sales"
+    ctaHref: "#contact"

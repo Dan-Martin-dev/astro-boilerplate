@@ -1,0 +1,8 @@
+heading: "Ready to Get Started?"
+subheading: "Join thousands of satisfied customers. Start your journey today with a free consultation."
+primaryButton:
+  text: "Start Free Trial"
+  href: "#contact"
+secondaryButton:
+  text: "Schedule a Demo"
+  href: "#contact"

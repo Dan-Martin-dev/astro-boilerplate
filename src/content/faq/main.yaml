@@ -1,0 +1,20 @@
+title: "Frequently Asked Questions"
+description: "Everything you need to know about our service"
+items:
+  - question: "How long does it take to build a landing page?"
+    answer: "Most landing pages are completed within 1-2 weeks, depending on complexity and content readiness."
+  
+  - question: "Do I need to provide content and images?"
+    answer: "You can provide your own content and images, or we can help you create compelling copy and source high-quality stock images."
+  
+  - question: "Can I make changes after the page is live?"
+    answer: "Absolutely! All our plans include a content management system that lets you make basic edits. For larger changes, we're here to help."
+  
+  - question: "Is hosting included?"
+    answer: "Yes, all plans include fast, secure hosting on our global CDN with SSL certificates and unlimited bandwidth."
+  
+  - question: "What if I need custom functionality?"
+    answer: "We can add custom features like forms, integrations, and animations. Contact us to discuss your specific needs."
+  
+  - question: "Do you offer refunds?"
+    answer: "We offer a 30-day money-back guarantee if you're not satisfied with our service."
